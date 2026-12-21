@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>速食供應鏈經營大亨</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d93829'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='34' fill='%23e5a93c'%3E%E9%80%9F%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="fs-stage">
+    <div id="player-frame" class="player-frame">
+      <div id="ruffle-container" class="ruffle-container"></div>
+      <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>正在啟動遊戲…</p>
+      </div>
+    </div>
+
+    <!-- Hidden placeholders required by app.js event bindings -->
+    <button id="btn-mute" type="button" hidden><span class="icon"></span><span class="label"></span></button>
+    <button id="btn-restart" type="button" hidden></button>
+    <button id="btn-fullscreen" type="button" hidden><span class="label"></span></button>
+    <button id="btn-guide" type="button" hidden></button>
+    <button id="btn-close-guide" type="button" hidden></button>
+    <aside id="guide-panel" hidden></aside>
+    <span id="status-text" hidden></span>
+  </main>
+
+  <script src="ruffle/ruffle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
