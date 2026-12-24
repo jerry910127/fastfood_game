@@ -11,3 +11,7 @@
 1. 將專案檔案放在 GitHub 儲存庫的根目錄，保留 `fonts/` 和 `ruffle/` 的目錄結構。
 2. 在儲存庫的 **Settings → Pages** 中，找到 **Build and deployment**。
 3. 在 **Source** 下拉式選單中選擇 **Deploy from a branch**，將分支設為 `main`，資料夾設為 `/ (root)`，再按 **Save**。
+
+## 遊戲字型
+
+遊戲使用 Noto Sans TC 的字型子集，名稱為 `Fastfood UI Taiwan`。SWF 內嵌字型與 Ruffle 載入的 `fonts/cjk.ttf` 共用同一套字形。如需新增文字，請確認兩處都包含所需的字。詳見[字型授權條款](fonts/OFL.txt)。

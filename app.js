@@ -50,9 +50,9 @@
       allowScriptAccess: true,
       fontSources: ["./fonts/cjk.ttf"],
       defaultFonts: {
-        sans: ["Microsoft JhengHei"],
-        serif: ["Microsoft JhengHei"],
-        typewriter: ["Microsoft JhengHei"],
+        sans: ["Fastfood UI Taiwan"],
+        serif: ["Fastfood UI Taiwan"],
+        typewriter: ["Fastfood UI Taiwan"],
       },
     };
 
