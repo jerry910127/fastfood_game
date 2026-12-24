@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Fastfood Serif";
+  src: url("./fonts/cjk.ttf") format("truetype");
+  font-display: swap;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -10,7 +16,7 @@ html, body {
   overflow: hidden;
   background: #0d0907;
   color: #f4efe6;
-  font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-family: "MingLiU", "細明體", "Fastfood Serif", serif;
 }
 
 .fs-stage {

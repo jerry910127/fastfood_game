@@ -14,4 +14,6 @@
 
 ## 遊戲字型
 
-遊戲使用 Noto Sans TC 的字型子集，名稱為 `Fastfood UI Taiwan`。SWF 內嵌字型與 Ruffle 載入的 `fonts/cjk.ttf` 共用同一套字形。如需新增文字，請確認兩處都包含所需的字。詳見[字型授權條款](fonts/OFL.txt)。
+遊戲的中文按鈕和標題採用細明體（MingLiU）排成的點陣圖。教學內容和遊戲數值會優先使用玩家電腦上的細明體。若瀏覽器無法讀取本機字型或不支援 OffscreenCanvas，Ruffle 會改用隨附的思源宋體（Noto Serif TC）子集。
+
+專案未附 Windows 字型檔。`fonts/cjk.ttf` 與 SWF 內嵌的備用字型都使用 `Fastfood UI Taiwan` 這個名稱。新增遊戲文字時，請同步檢查兩處的字元是否齊全。詳見[備用字型授權條款](fonts/OFL.txt)。

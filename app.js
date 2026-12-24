@@ -28,6 +28,24 @@
     btnMute.setAttribute("aria-pressed", String(isMuted));
   }
 
+  // The SWF requests this family for both text fields and ActionScript text.
+  // Load the local font before Ruffle caches its first Canvas measurement.
+  async function loadGameFont() {
+    try {
+      if (typeof OffscreenCanvas !== "undefined" &&
+          new OffscreenCanvas(1, 1).getContext("2d") && document.fonts) {
+        const face = new FontFace("Fastfood UI Taiwan", 'local("MingLiU"), local("細明體")');
+        document.fonts.add(await face.load());
+        return "canvas";
+      }
+    } catch {
+      // Local fonts may be unavailable or blocked by browser privacy settings.
+    }
+    return "embedded";
+  }
+
+  const gameFont = loadGameFont();
+
   async function mountGame() {
     if (!window.RufflePlayer) {
       setStatus("無法載入 Ruffle，請確認 ruffle/ruffle.js 檔案是否存在。");
@@ -37,6 +55,7 @@
     loadingOverlay.classList.remove("is-hidden");
     setStatus("正在載入遊戲…");
 
+    const deviceFontRenderer = await gameFont;
     window.RufflePlayer.config = {
       publicPath: "./ruffle/",
       autoplay: "on",
@@ -48,7 +67,8 @@
       splashScreen: false,
       contextMenu: "on",
       allowScriptAccess: true,
-      fontSources: ["./fonts/cjk.ttf"],
+      deviceFontRenderer,
+      fontSources: deviceFontRenderer === "embedded" ? ["./fonts/cjk.ttf"] : [],
       defaultFonts: {
         sans: ["Fastfood UI Taiwan"],
         serif: ["Fastfood UI Taiwan"],
