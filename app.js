@@ -30,12 +30,12 @@
 
   async function mountGame() {
     if (!window.RufflePlayer) {
-      setStatus("無法載入 Ruffle 引擎，請確認 ruffle/ruffle.js 是否存在");
+      setStatus("無法載入 Ruffle，請確認 ruffle/ruffle.js 檔案是否存在。");
       return;
     }
 
     loadingOverlay.classList.remove("is-hidden");
-    setStatus("載入 SWF 遊戲中…");
+    setStatus("正在載入遊戲…");
 
     window.RufflePlayer.config = {
       publicPath: "./ruffle/",
@@ -70,9 +70,9 @@
       setStatus("遊戲執行中");
     } catch (err) {
       console.error("Failed to load SWF:", err);
-      setStatus("遊戲載入失敗，請確認是否透過本機伺服器或網站開啟");
+      setStatus("遊戲載入失敗，請確認開啟網頁的方式。");
       loadingOverlay.querySelector("p").textContent =
-        "無法載入遊戲。請使用本機 HTTP 伺服器（如 npm start）開啟此頁面。";
+        "無法載入遊戲。請透過網站或本機 HTTP 伺服器開啟這個網頁。";
     }
   }
 
