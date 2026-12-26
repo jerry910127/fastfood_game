@@ -1,7 +1,19 @@
 # 速食供應鏈經營大亨（手動版）
 
-使用 Ruffle WebAssembly 在瀏覽器直接遊玩的繁體中文版《速食供應鏈經營大亨》。
+《速食供應鏈經營大亨》採用台灣正體中文，透過 Ruffle（WebAssembly）即可在瀏覽器中遊玩。
 
-## 上傳 GitHub Pages
-將此資料夾（`deploy-manual/`）**裡面的所有檔案**推到你的 GitHub Repo 根目錄，並在：
-`Settings → Pages → Build and deployment → Source` 選擇 **Deploy from a branch (`main` / `/root`)** 即可直接遊玩，不需 `npm start`。
+## 在本機遊玩
+
+若已安裝 Python 3，請在專案根目錄執行 `python -m http.server 8000 --bind 127.0.0.1`，再用瀏覽器開啟 [http://127.0.0.1:8000/](http://127.0.0.1:8000/)。直接開啟 `index.html` 可能會讓瀏覽器無法載入遊戲。
+
+## 部署到 GitHub Pages
+
+1. 將專案檔案放在 GitHub 儲存庫的根目錄，保留 `fonts/` 和 `ruffle/` 的目錄結構。
+2. 在儲存庫的 **Settings → Pages** 中，找到 **Build and deployment**。
+3. 在 **Source** 下拉式選單中選擇 **Deploy from a branch**，將分支設為 `main`，資料夾設為 `/ (root)`，再按 **Save**。
+
+## 遊戲字型
+
+遊戲的中文按鈕和標題採用細明體（MingLiU）排成的點陣圖。教學內容和遊戲數值會優先使用玩家電腦上的細明體。若瀏覽器無法讀取本機字型或不支援 OffscreenCanvas，Ruffle 會改用隨附的思源宋體（Noto Serif TC）子集。
+
+專案未附 Windows 字型檔。`fonts/cjk.ttf` 與 SWF 內嵌的備用字型都使用 `Fastfood UI Taiwan` 這個名稱。新增遊戲文字時，請同步檢查兩處的字元是否齊全。詳見[備用字型授權條款](fonts/OFL.txt)。
